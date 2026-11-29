@@ -71,3 +71,17 @@ Yes, you can!
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
 Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+
+## Configuration (environment variables)
+
+See `.env.example`. None of these values belong in git.
+
+| Variable | Where | Purpose |
+| --- | --- | --- |
+| `VITE_SITE_URL` | Vercel (all environments) and local `.env` | Public origin used for canonical/OG URLs, JSON-LD, `robots.txt` and `sitemap.xml`. Defaults to `https://nexservconsulting.vercel.app`. Change to `https://nexservconsulting.com` at launch and redeploy. |
+| `RESEND_API_KEY` | Vercel only | API key for [Resend](https://resend.com), used by `api/contact.ts`. |
+| `CONTACT_TO` | Vercel only | Inbox that receives contact-form enquiries. |
+| `CONTACT_FROM` | Vercel only | Sender address on a domain verified in Resend, e.g. `NexServ Website <web@nexservconsulting.com>`. |
+
+The contact forms post to `/api/contact` (a Vercel Serverless Function). `npm run dev` does not run
+functions; use `vercel dev` to test the form locally.

@@ -1,14 +1,9 @@
 import { blogPosts } from "@/data/blogPosts";
+import { SITE_URL } from "@/config/site";
+import { STATIC_PAGES } from "@/config/routes";
 
-export const generateSitemap = (baseUrl: string = "https://nexservconsulting.lovable.app"): string => {
-  const staticPages = [
-    { url: "/", changefreq: "weekly", priority: "1.0" },
-    { url: "/#about", changefreq: "monthly", priority: "0.8" },
-    { url: "/#services", changefreq: "monthly", priority: "0.8" },
-    { url: "/#portfolio", changefreq: "monthly", priority: "0.7" },
-    { url: "/#contact", changefreq: "monthly", priority: "0.9" },
-    { url: "/blog", changefreq: "weekly", priority: "0.8" },
-  ];
+export const generateSitemap = (baseUrl: string = SITE_URL): string => {
+  const staticPages = STATIC_PAGES;
 
   const currentDate = new Date().toISOString().split("T")[0];
 

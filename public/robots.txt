@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://nexservconsulting.lovable.app/sitemap.xml
+Sitemap: https://nexservconsulting.vercel.app/sitemap.xml

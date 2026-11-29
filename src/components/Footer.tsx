@@ -1,4 +1,5 @@
 import { Mail, Phone, MapPin, Linkedin, Facebook } from "lucide-react";
+import { LINKEDIN_URL } from "@/config/site";
 import XIcon from "./icons/XIcon";
 import logo from "@/assets/logo.png";
 
@@ -32,12 +33,12 @@ const Footer = () => {
 
           <div>
             <h3 className="font-semibold mb-4 text-foreground">Quick Links</h3>
-            <ul className="space-y-2">
+            <ul className="space-y-1">
               <li>
                 <a
                   href="#home"
                   onClick={(e) => handleNavClick(e, "#home")}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   Home
                 </a>
@@ -46,7 +47,7 @@ const Footer = () => {
                 <a
                   href="#about"
                   onClick={(e) => handleNavClick(e, "#about")}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   Company
                 </a>
@@ -55,7 +56,7 @@ const Footer = () => {
                 <a
                   href="#services"
                   onClick={(e) => handleNavClick(e, "#services")}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   Services
                 </a>
@@ -64,7 +65,7 @@ const Footer = () => {
                 <a
                   href="#portfolio"
                   onClick={(e) => handleNavClick(e, "#portfolio")}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   Work
                 </a>
@@ -73,7 +74,7 @@ const Footer = () => {
                 <a
                   href="#blog"
                   onClick={(e) => handleNavClick(e, "#blog")}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  className="inline-block py-1 text-sm text-muted-foreground hover:text-primary transition-colors"
                 >
                   Blog
                 </a>
@@ -101,39 +102,18 @@ const Footer = () => {
                 <span>info@nexservconsulting.com</span>
               </li>
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
-                <Phone size={16} />
-                <span>+1 (555) 123-4567</span>
-              </li>
-              <li className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin size={16} />
                 <span>BC, Canada</span>
               </li>
             </ul>
             <div className="flex gap-4 mt-4">
+              {/* Add Facebook / X links here once real company profiles exist. */}
               <a
-                href="https://www.facebook.com"
+                href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook size={20} />
-              </a>
-              <a
-                href="https://www.x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="X (Twitter)"
-              >
-                <XIcon size={20} />
-              </a>
-              <a
-                href="https://www.linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="LinkedIn"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-md text-muted-foreground hover:text-primary transition-colors"
+                aria-label="NexServ Consulting on LinkedIn"
               >
                 <Linkedin size={20} />
               </a>

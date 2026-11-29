@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { generateSitemap } from "@/utils/generateSitemap";
+import { SITE_URL } from "@/config/site";
 
 const Sitemap = () => {
   useEffect(() => {
-    const sitemapXml = generateSitemap(window.location.origin);
+    const sitemapXml = generateSitemap(SITE_URL);
     
     // Create a blob with XML content
     const blob = new Blob([sitemapXml], { type: "application/xml" });

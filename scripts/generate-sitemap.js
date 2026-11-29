@@ -26,15 +26,19 @@ const blogPosts = slugMatches.map((match, index) => ({
   date: dateMatches[index] ? dateMatches[index][1] : new Date().toISOString().split('T')[0]
 }));
 
-const baseUrl = 'https://nexservconsulting.lovable.app';
+const baseUrl = (process.env.VITE_SITE_URL || 'https://nexservconsulting.vercel.app').replace(/\/+$/, '');
 const currentDate = new Date().toISOString().split('T')[0];
 
+// Mirror of src/config/routes.ts (this plain-JS script cannot import TypeScript).
 const staticPages = [
   { url: '/', changefreq: 'weekly', priority: '1.0' },
-  { url: '/#about', changefreq: 'monthly', priority: '0.8' },
-  { url: '/#services', changefreq: 'monthly', priority: '0.8' },
-  { url: '/#portfolio', changefreq: 'monthly', priority: '0.7' },
-  { url: '/#contact', changefreq: 'monthly', priority: '0.9' },
+  { url: '/services', changefreq: 'monthly', priority: '0.9' },
+  { url: '/services/data-migration', changefreq: 'monthly', priority: '0.8' },
+  { url: '/services/data-conversion', changefreq: 'monthly', priority: '0.8' },
+  { url: '/services/database-optimization', changefreq: 'monthly', priority: '0.8' },
+  { url: '/services/database-maintenance', changefreq: 'monthly', priority: '0.8' },
+  { url: '/services/excel-access', changefreq: 'monthly', priority: '0.8' },
+  { url: '/services/web-development', changefreq: 'monthly', priority: '0.8' },
   { url: '/blog', changefreq: 'weekly', priority: '0.8' },
 ];
 
