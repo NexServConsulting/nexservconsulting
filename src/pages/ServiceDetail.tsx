@@ -8,7 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Check, ArrowRight, ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { getServiceById } from "@/data/serviceDetails";
 import { useState, useEffect, useRef } from "react";
-import { useToast } from "@/hooks/use-toast";
+import { useContactForm, HONEYPOT_STYLE } from "@/hooks/useContactForm";
 import SEO from "@/components/SEO";
 import rapidofixerLogo from "@/assets/client-rapidofixer.png";
 import anjdvLogo from "@/assets/client-anjdv.png";
@@ -17,15 +17,9 @@ import mitsuiLogo from "@/assets/client-mitsui.png";
 const ServiceDetail = () => {
   const { serviceId } = useParams<{ serviceId: string }>();
   const service = serviceId ? getServiceById(serviceId) : undefined;
-  const { toast } = useToast();
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    message: "",
-  });
+  const { formData, handleChange, handleSubmit, sending } = useContactForm(
+    `Service page: ${service?.title ?? serviceId ?? "unknown"}`
+  );
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
@@ -72,18 +66,6 @@ const ServiceDetail = () => {
 
   const ServiceIcon = service.icon;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Request Sent!",
-      description: "We'll contact you shortly to discuss your project.",
-    });
-    setFormData({ name: "", email: "", company: "", phone: "", message: "" });
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   // Generate SEO metadata based on service
   const generateKeywords = () => {
@@ -318,7 +300,7 @@ const ServiceDetail = () => {
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4">Request a Quote</h2>
             <p className="text-muted-foreground">
-              Tell us about your project and we'll get back to you within 24 hours
+              Tell us about your project and we'll reply within one business day
             </p>
           </div>
           <Card>
@@ -376,7 +358,7 @@ const ServiceDetail = () => {
                       type="tel"
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+1 (555) 123-4567"
+                      autoComplete="tel"
                     />
                   </div>
                 </div>
@@ -394,8 +376,16 @@ const ServiceDetail = () => {
                     placeholder="Tell us about your project requirements..."
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full">
-                  Send Request
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={HONEYPOT_STYLE}
+                />
+                <Button type="submit" size="lg" className="w-full" disabled={sending}>
+                  {sending ? "Sending..." : "Send Request"}
                 </Button>
               </form>
             </CardContent>

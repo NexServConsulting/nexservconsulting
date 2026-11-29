@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,7 +28,8 @@ import {
   CheckCircle,
   TrainFront,
 } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { useContactForm, HONEYPOT_STYLE } from "@/hooks/useContactForm";
+import { CONTACT_EMAIL, formatPostDate } from "@/config/site";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import FloatingActions from "@/components/FloatingActions";
 import SEO from "@/components/SEO";
@@ -50,33 +50,13 @@ import serviceDatabaseMaintenance from "@/assets/service-database-maintenance.jp
 import { blogPosts } from "@/data/blogPosts";
 
 const Index = () => {
-  const { toast } = useToast();
   const statsSection = useScrollAnimation();
   const aboutSection = useScrollAnimation();
   const servicesSection = useScrollAnimation();
   const portfolioSection = useScrollAnimation();
   const blogSection = useScrollAnimation();
   const contactSection = useScrollAnimation();
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    company: "",
-    phone: "",
-    message: "",
-  });
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Message Sent!",
-      description: "Thank you for contacting us. We'll get back to you soon.",
-    });
-    setFormData({ name: "", email: "", company: "", phone: "", message: "" });
-  };
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  const { formData, handleChange, handleSubmit, sending } = useContactForm("Home page");
 
   const services = [
     {
@@ -147,26 +127,27 @@ const Index = () => {
     },
   ];
 
+  // How every engagement runs. Order matters, so these render as numbered steps.
   const values = [
     {
       icon: Target,
-      title: "Mission-Driven",
-      description: "Empowering businesses through exceptional data management solutions.",
+      title: "Assess",
+      description: "Read-only review first. We baseline the numbers before touching anything.",
     },
     {
-      icon: Users,
-      title: "Client-Focused",
-      description: "Your success is our priority. We build lasting partnerships.",
+      icon: Zap,
+      title: "Fix",
+      description: "Changes in small, reversible batches, scheduled around your business hours.",
     },
     {
-      icon: Lightbulb,
-      title: "Innovation",
-      description: "Leveraging cutting-edge technology to solve complex challenges.",
+      icon: CheckCircle,
+      title: "Verify",
+      description: "Re-measure against the baseline. Row counts and checksums for every migration.",
     },
     {
       icon: Award,
-      title: "Excellence",
-      description: "Committed to delivering the highest quality solutions.",
+      title: "Hand over",
+      description: "Scripts, a runbook and a plain-English summary your team can keep.",
     },
   ];
 
@@ -207,8 +188,8 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEO
-        title="NexServConsulting.com: Data Management, SQL Server, & Web Development."
-        description="NexServ Consulting helps organizations modernize their data infrastructure and build fast, reliable web applications. We specialize in SQL Server optimization, data migration, Excel and MS Access modernization, and custom website development. Our solutions improve performance, reduce downtime, and keep data workflows stable as your business grows."
+        title="SQL Server Consultant in Vancouver, BC | NexServ Consulting"
+        description="SQL Server performance tuning, data migration, and Excel/MS Access modernization for small and mid-sized businesses. Based in Metro Vancouver, BC."
         keywords="data migration, database optimization, Azure SQL, SQL Server, SSIS, data conversion, cloud solutions, MS Access, Excel automation, web development"
         canonical="/"
       />
@@ -224,15 +205,20 @@ const Index = () => {
             src={heroImage}
             alt="Data transformation and cloud computing"
             className="w-full h-full object-cover opacity-10"
+            fetchPriority="high"
           />
         </div>
         <div className="container mx-auto relative z-10">
           <div className="max-w-5xl mx-auto text-center animate-fade-in">
-            <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-8 text-white leading-tight">
-              Solutions that reduce risk and scale with your growth.
+            <p className="text-sm md:text-base font-medium uppercase tracking-widest text-primary mb-6">
+              SQL Server · MS Access · Excel · Data Migration
+            </p>
+            <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-8 text-white leading-tight text-balance">
+              Slow SQL Server or a fragile Access database? We fix the data systems your business runs on.
             </h1>
             <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-3xl mx-auto">
-              Professional data management, migration, and optimization built on proven, modern tools.
+              Performance tuning, safe migrations and modernization for small and mid-sized businesses in Metro
+              Vancouver and across Canada.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/services">
@@ -290,7 +276,13 @@ const Index = () => {
 
           <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
             <div className="rounded-2xl overflow-hidden shadow-2xl">
-              <img src={teamImage} alt="NexServ Consulting team collaborating" className="w-full h-full object-cover" />
+              <img
+                src={teamImage}
+                alt="NexServ Consulting team collaborating"
+                className="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="space-y-6">
               <h3 className="text-3xl font-bold text-foreground">Our Story</h3>
@@ -310,20 +302,24 @@ const Index = () => {
             </div>
           </div>
 
-          {/* Values */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* How we work */}
+          <h3 className="text-3xl font-bold text-foreground text-center mb-8">How every engagement runs</h3>
+          <ol className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {values.map((value, index) => (
-              <Card key={index} className="bg-card/50 border-border hover:bg-card transition-all">
-                <CardContent className="p-6 text-center">
-                  <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
-                    <value.icon className="h-8 w-8 text-primary" />
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2 text-foreground">{value.title}</h3>
-                  <p className="text-muted-foreground">{value.description}</p>
-                </CardContent>
-              </Card>
+              <li key={index}>
+                <Card className="h-full bg-card/50 border-border hover:bg-card transition-all">
+                  <CardContent className="p-6 text-center">
+                    <div className="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                      <value.icon className="h-8 w-8 text-primary" aria-hidden="true" />
+                    </div>
+                    <p className="text-sm font-medium text-primary mb-1">Step {index + 1}</p>
+                    <h4 className="text-xl font-semibold mb-2 text-foreground">{value.title}</h4>
+                    <p className="text-muted-foreground">{value.description}</p>
+                  </CardContent>
+                </Card>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
@@ -350,6 +346,8 @@ const Index = () => {
                   <img
                     src={service.image}
                     alt={service.alt}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
                   />
                 </div>
@@ -366,14 +364,15 @@ const Index = () => {
                       </li>
                     ))}
                   </ul>
-                  <Link to={`/services/${service.id}`}>
-                    <Button
-                      variant="outline"
-                      className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
-                    >
-                      Learn More
-                    </Button>
-                  </Link>
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors"
+                  >
+                    <Link to={`/services/${service.id}`}>
+                      Learn more<span className="sr-only"> about {service.title}</span>
+                    </Link>
+                  </Button>
                 </CardContent>
               </Card>
             ))}
@@ -444,6 +443,8 @@ const Index = () => {
                   <img
                     src={post.image}
                     alt={`${post.title} - ${post.category} insights and best practices for data management`}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 </div>
@@ -458,7 +459,7 @@ const Index = () => {
                   <div className="flex items-center gap-4 text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
                       <Calendar className="h-4 w-4" />
-                      <span>{new Date(post.date).toLocaleDateString()}</span>
+                      <span>{formatPostDate(post.date)}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <Clock className="h-4 w-4" />
@@ -510,16 +511,9 @@ const Index = () => {
                     </div>
                     <div>
                       <p className="font-medium text-foreground">Email</p>
-                      <p className="text-sm text-muted-foreground">info@nexservconsulting.com</p>
-                    </div>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center flex-shrink-0">
-                      <Phone className="h-5 w-5 text-primary" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-foreground">Phone</p>
-                      <p className="text-sm text-muted-foreground">+1 (555) 123-4567</p>
+                      <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-muted-foreground hover:text-primary">
+                        {CONTACT_EMAIL}
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
@@ -541,7 +535,7 @@ const Index = () => {
                 <CardHeader>
                   <CardTitle className="text-foreground">Send Us a Message</CardTitle>
                   <p className="text-sm text-muted-foreground">
-                    Fill out the form and we'll get back to you within 24 hours.
+                    Tell us what's slow or breaking. We reply within one business day.
                   </p>
                 </CardHeader>
                 <CardContent>
@@ -557,7 +551,7 @@ const Index = () => {
                           value={formData.name}
                           onChange={handleChange}
                           required
-                          placeholder="John Doe"
+                          autoComplete="name"
                           className="bg-background border-border"
                         />
                       </div>
@@ -572,7 +566,7 @@ const Index = () => {
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          placeholder="john@company.com"
+                          autoComplete="email"
                           className="bg-background border-border"
                         />
                       </div>
@@ -588,7 +582,7 @@ const Index = () => {
                           name="company"
                           value={formData.company}
                           onChange={handleChange}
-                          placeholder="Your Company"
+                          autoComplete="organization"
                           className="bg-background border-border"
                         />
                       </div>
@@ -602,7 +596,7 @@ const Index = () => {
                           type="tel"
                           value={formData.phone}
                           onChange={handleChange}
-                          placeholder="+1 (555) 000-0000"
+                          autoComplete="tel"
                           className="bg-background border-border"
                         />
                       </div>
@@ -618,14 +612,23 @@ const Index = () => {
                         value={formData.message}
                         onChange={handleChange}
                         required
-                        placeholder="Tell us about your project..."
+                        placeholder="e.g. Month-end reports take 40 minutes on SQL Server 2016"
                         rows={6}
                         className="bg-background border-border"
                       />
                     </div>
 
-                    <Button type="submit" size="lg" className="w-full">
-                      Send Message
+                    <input
+                      type="text"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      style={HONEYPOT_STYLE}
+                    />
+
+                    <Button type="submit" size="lg" className="w-full" disabled={sending}>
+                      {sending ? "Sending..." : "Send Message"}
                     </Button>
                   </form>
                 </CardContent>

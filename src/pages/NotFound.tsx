@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
+import { Helmet } from "react-helmet-async";
 
 const NotFound = () => {
   const location = useLocation();
@@ -13,6 +14,11 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4 pt-20">
+      {/* The SPA answers every URL with 200, so tell search engines not to index unknown paths. */}
+      <Helmet>
+        <title>Page not found | NexServ Consulting</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <div className="text-center max-w-md">
         <h1 className="mb-4 text-8xl font-bold text-primary">404</h1>
         <h2 className="mb-4 text-3xl font-bold">Page Not Found</h2>

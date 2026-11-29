@@ -1,4 +1,5 @@
 import { Helmet } from "react-helmet-async";
+import { SITE_URL, CONTACT_EMAIL, LINKEDIN_URL } from "@/config/site";
 
 interface OrganizationSchema {
   "@context": string;
@@ -9,7 +10,6 @@ interface OrganizationSchema {
   description: string;
   contactPoint: {
     "@type": string;
-    telephone: string;
     contactType: string;
     email: string;
   };
@@ -29,22 +29,21 @@ interface ServiceSchema {
 }
 
 const StructuredData = () => {
-  const siteUrl = window.location.origin;
+  const siteUrl = SITE_URL;
 
   const organizationSchema: OrganizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "NexServ Consulting",
     url: siteUrl,
-    logo: `${siteUrl}/logo.png`,
+    logo: `${siteUrl}/favicon.png`,
     description: "Expert data migration, database optimization, and Azure SQL solutions provider",
     contactPoint: {
       "@type": "ContactPoint",
-      telephone: "+1-555-123-4567",
       contactType: "Customer Service",
-      email: "info@nexservconsulting.com",
+      email: CONTACT_EMAIL,
     },
-    sameAs: [],
+    sameAs: [LINKEDIN_URL],
   };
 
   const serviceSchema: ServiceSchema = {
@@ -55,7 +54,7 @@ const StructuredData = () => {
       "@type": "Organization",
       name: "NexServ Consulting",
     },
-    areaServed: "Worldwide",
+    areaServed: "Canada",
     description: "Expert data migration, database optimization, Azure SQL solutions, SQL Server management, SSIS development, and MS Access modernization services for enterprise businesses",
   };
 

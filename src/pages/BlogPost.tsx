@@ -1,4 +1,5 @@
 import { useParams, Link } from "react-router-dom";
+import { formatPostDate } from "@/config/site";
 import { blogPosts } from "@/data/blogPosts";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -61,7 +62,7 @@ const BlogPost = () => {
           <div className="flex items-center gap-6 text-muted-foreground">
             <div className="flex items-center gap-2">
               <Calendar className="h-5 w-5" />
-              <span>{new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+              <span>{formatPostDate(post.date, "long")}</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5" />

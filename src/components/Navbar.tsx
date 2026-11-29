@@ -107,15 +107,19 @@ const Navbar = () => {
           </div>
 
           <button
-            className="md:hidden"
+            type="button"
+            className="md:hidden inline-flex h-11 w-11 items-center justify-center"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-menu"
           >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {isMobileMenuOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}
           </button>
         </div>
 
         {isMobileMenuOpen && (
-          <div className="md:hidden py-4 animate-fade-in bg-background/90 backdrop-blur-md rounded-lg -mx-4">
+          <div id="mobile-menu" className="md:hidden py-4 animate-fade-in bg-background/90 backdrop-blur-md rounded-lg -mx-4">
             <div className="flex flex-col space-y-4 px-4">
               {navLinks.map((link) => 
                 link.isRoute ? (

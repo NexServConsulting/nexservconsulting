@@ -1,12 +1,13 @@
 import type { Plugin } from 'vite';
 import fs from 'fs';
 import path from 'path';
+import { STATIC_PAGES } from './src/config/routes';
 
-export function sitemapPlugin(): Plugin {
+export function sitemapPlugin(siteUrl: string): Plugin {
   return {
     name: 'vite-plugin-sitemap',
     closeBundle() {
-      const baseUrl = 'https://nexservconsulting.lovable.app';
+      const baseUrl = siteUrl.replace(/\/+$/, '');
       const currentDate = new Date().toISOString().split('T')[0];
 
       // Read blog posts from the data file
@@ -29,14 +30,7 @@ export function sitemapPlugin(): Plugin {
         }));
       }
 
-      const staticPages = [
-        { url: '/', changefreq: 'weekly', priority: '1.0' },
-        { url: '/#about', changefreq: 'monthly', priority: '0.8' },
-        { url: '/#services', changefreq: 'monthly', priority: '0.8' },
-        { url: '/#portfolio', changefreq: 'monthly', priority: '0.7' },
-        { url: '/#contact', changefreq: 'monthly', priority: '0.9' },
-        { url: '/blog', changefreq: 'weekly', priority: '0.8' },
-      ];
+      const staticPages = STATIC_PAGES;
 
       const generateUrlEntry = (url: string, lastmod: string, changefreq: string, priority: string) => 
         `  <url>
@@ -69,7 +63,14 @@ ${blogPostsXml}
       const sitemapPath = path.join(distDir, 'sitemap.xml');
       fs.writeFileSync(sitemapPath, sitemap, 'utf-8');
 
-      console.log(`\n✅ Dynamic sitemap generated: ${sitemapPath}`);
+      // robots.txt must point at the same origin as the sitemap
+      fs.writeFileSync(
+        path.join(distDir, 'robots.txt'),
+        `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`,
+        'utf-8'
+      );
+
+      console.log(`\n✅ Dynamic sitemap + robots.txt generated for ${baseUrl}: ${sitemapPath}`);
       console.log(`📄 Included ${staticPages.length} static pages and ${blogPosts.length} blog posts\n`);
     }
   };
